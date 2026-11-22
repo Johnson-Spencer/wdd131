@@ -280,4 +280,80 @@ const recipes = [
 		rating: 4
 	}
 ]            
-                    
+
+const recipeContainer = document.querySelector("#recipe-container");
+const searchForm = document.querySelector(".search");
+const searchInput = document.querySelector("#search");
+
+function createStars(rating) {
+  const roundedRating = Math.round(rating);
+  return "★".repeat(roundedRating) + "☆".repeat(5 - roundedRating);
+}
+
+function displayRecipes(recipeList) {
+  if (recipeList.length === 0) {
+    recipeContainer.innerHTML = "<p>No recipes found.</p>";
+    return;
+  }
+
+  recipeContainer.innerHTML = recipeList.map(recipe => `
+    <article class="recipe-card">
+      <img
+        class="recipe-image"
+        src="${recipe.image}"
+        alt="${recipe.name}"
+      >
+
+      <div class="recipe-content">
+        <p class="category">${recipe.tags.join(" | ")}</p>
+
+        <h2>${recipe.name}</h2>
+
+        <span
+          class="rating"
+          role="img"
+          aria-label="Rating: ${recipe.rating} out of 5 stars"
+        >
+          ${createStars(recipe.rating)}
+        </span>
+
+        <p class="description">
+          ${recipe.description}
+        </p>
+
+        <p class="recipe-time">
+          Prep: ${recipe.prepTime} | Cook: ${recipe.cookTime}
+        </p>
+      </div>
+    </article>
+  `).join("");
+}
+
+function getRandomRecipe() {
+  const randomIndex = Math.floor(Math.random() * recipes.length);
+  return recipes[randomIndex];
+}
+
+function searchRecipes(event) {
+  event.preventDefault();
+
+  const searchTerm = searchInput.value.toLowerCase().trim();
+
+  const matchingRecipes = recipes
+    .filter(recipe => {
+      const searchableText = `
+        ${recipe.name}
+        ${recipe.description}
+        ${recipe.tags.join(" ")}
+      `.toLowerCase();
+
+      return searchableText.includes(searchTerm);
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  displayRecipes(matchingRecipes);
+}
+
+searchForm.addEventListener("submit", searchRecipes);
+
+displayRecipes([getRandomRecipe()]);
