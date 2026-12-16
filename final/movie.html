@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,47 @@
     <link rel="stylesheet" href="movie.css">
     <script src="movie.js" defer></script>
 </head>
+
 <body>
-    
+
+    <header>
+        <h1>The Movie Menu</h1>
+        <p>Simplify your next movie night.</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Movie Options</h2>
+
+            <label for="movie-options">Choose a page:</label>
+
+            <select id="movie-options">
+                <option value="home">Home</option>
+                <option value="theaters">In Theaters</option>
+                <option value="streaming">Streaming</option>
+            </select>
+        </section>
+
+        <section class="movie-list">
+
+            <h2 id="page-title">Top 3 Movies</h2>
+
+            <div id="movie-container"></div>
+
+            <button id="load-more" type="button">Load More</button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>The Movie Menu est. 2026 by Spencer Johnson</p>
+    </footer>
+
 </body>
+
+</html>
+</body>
+
 </html>
